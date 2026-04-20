@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rasterizador — Tarea 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <div class="brand-title">Rasterizador</div>
+          <div class="brand-subtitle">Tarea 2 · CG &amp; HCI</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Herramienta</div>
+        <div class="modes" role="tablist">
+          <button class="mode-btn active" data-mode="line">Línea</button>
+          <button class="mode-btn" data-mode="circle">Círculo</button>
+          <button class="mode-btn" data-mode="triangle">Triángulo</button>
+        </div>
+      </div>
+
+      <div class="section" id="panel-circle" hidden>
+        <div class="section-label">Círculo</div>
+        <div class="control">
+          <div class="control-row">
+            <span>Lados del polígono</span>
+            <span class="value" id="sides-value">auto</span>
+          </div>
+          <input type="range" id="sides" min="3" max="128" value="0" />
+          <div class="control-row" style="color: var(--muted); font-size: 11.5px;">
+            <span>0 = dependiente del radio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="panel-triangle" hidden>
+        <div class="section-label">Colores de vértices</div>
+        <div class="swatches">
+          <label class="swatch">
+            <input type="color" id="c0" value="#ef4444" />
+            <span class="swatch-fill" style="background:#ef4444"></span>
+            <span class="swatch-label">V1</span>
+          </label>
+          <label class="swatch">
+            <input type="color" id="c1" value="#22c55e" />
+            <span class="swatch-fill" style="background:#22c55e"></span>
+            <span class="swatch-label">V2</span>
+          </label>
+          <label class="swatch">
+            <input type="color" id="c2" value="#3b82f6" />
+            <span class="swatch-fill" style="background:#3b82f6"></span>
+            <span class="swatch-label">V3</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Lienzo</div>
+        <button class="btn btn-danger" id="clear-btn">Borrar todo</button>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="footer">
+        <div style="margin-bottom:8px; color: var(--text); font-weight: 500;">Atajos</div>
+        <div><span class="kbd">1</span> · <span class="kbd">2</span> · <span class="kbd">3</span> &nbsp;cambian de herramienta</div>
+        <div><span class="kbd">C</span> &nbsp;limpia el lienzo</div>
+        <div><span class="kbd">Esc</span> &nbsp;cancela selección</div>
+      </div>
+    </aside>
+
+    <main class="canvas-wrap">
+      <div class="canvas-stage">
+        <canvas id="grid"></canvas>
+      </div>
+      <div class="statusbar" id="statusbar">
+        <span id="hint">Selecciona dos puntos para trazar una línea</span>
+        <span class="sep"></span>
+        <span>(<strong id="cx">—</strong>, <strong id="cy">—</strong>)</span>
+      </div>
+      <div class="toast" id="toast"></div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
