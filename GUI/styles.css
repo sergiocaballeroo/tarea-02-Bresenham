@@ -307,29 +307,19 @@ canvas { display: block; cursor: crosshair; }
 .statusbar .sep { width: 1px; background: var(--border); }
 
 /* ========== Responsive ========== */
-@media (max-width: 1100px) {
-  .app { grid-template-columns: 260px 1fr; }
-  .inspector {
-    position: fixed;
-    top: 0; right: 0; bottom: 0;
-    width: 340px;
-    max-width: 90vw;
-    z-index: 50;
-    transform: translateX(100%);
-    transition: transform 260ms ease;
-  }
-  .inspector.open { transform: translateX(0); }
-  .mobile-bar { display: none; }
-}
-
-@media (max-width: 760px) {
-  html, body { overflow: auto; }
+@media (max-width: 900px) {
   .app {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    display: flex;
+    flex-direction: column;
     height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
   }
-  .mobile-bar { display: flex; }
+  .mobile-bar {
+    display: flex;
+    flex: 0 0 auto;
+  }
   .sidebar {
     position: fixed;
     top: 0; left: 0; bottom: 0;
@@ -338,11 +328,27 @@ canvas { display: block; cursor: crosshair; }
     z-index: 50;
     transform: translateX(-100%);
     transition: transform 260ms ease;
+    border-right: 1px solid var(--border);
   }
   .sidebar.open { transform: translateX(0); }
-  .inspector { width: 340px; max-width: 92vw; }
-  .canvas-wrap { padding: 12px; }
-  .canvas-stage { max-width: 100%; }
+  .inspector {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 340px;
+    max-width: 92vw;
+    z-index: 50;
+    transform: translateX(100%);
+    transition: transform 260ms ease;
+    border-left: 1px solid var(--border);
+  }
+  .inspector.open { transform: translateX(0); }
+  .canvas-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 10px;
+    overflow: hidden;
+  }
+  .canvas-stage { max-width: 100%; max-height: 100%; }
   canvas { cursor: pointer; touch-action: none; }
   .statusbar {
     bottom: 12px;
@@ -353,5 +359,5 @@ canvas { display: block; cursor: crosshair; }
 
 @media (max-width: 420px) {
   .sidebar, .inspector { padding: 20px 18px; gap: 20px; }
-  .canvas-wrap { padding: 8px; }
+  .canvas-wrap { padding: 6px; }
 }

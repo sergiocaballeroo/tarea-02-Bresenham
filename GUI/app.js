@@ -132,7 +132,7 @@ function setVars(obj) {
 
 // ====== Tamaño del lienzo ======
 function fitCanvas() {
-  const isMobile = window.innerWidth <= 760;
+  const isMobile = window.innerWidth <= 900;
   const padding = isMobile ? 24 : 64;
   // Tamaño de celda adaptativo para móvil
   state.cellSize = isMobile ? (window.innerWidth <= 420 ? 16 : 20) : 24;
@@ -547,7 +547,7 @@ document.getElementById('open-inspector').addEventListener('click', () => openDr
 backdropEl.addEventListener('click', closeDrawers);
 // Cerrar al pulsar un modo en móvil
 document.querySelectorAll('.mode-btn').forEach(b => {
-  b.addEventListener('click', () => { if (window.innerWidth <= 760) closeDrawers(); });
+  b.addEventListener('click', () => { if (window.innerWidth <= 900) closeDrawers(); });
 });
 
 // Soporte táctil: tratar touchstart como click para hover preview rápido
