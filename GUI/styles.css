@@ -27,7 +27,42 @@ html, body {
   display: grid;
   grid-template-columns: 280px 1fr 340px;
   height: 100vh;
+  position: relative;
 }
+
+/* Mobile header (oculto en desktop) */
+.mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+.icon-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+.icon-btn:hover, .icon-btn:active { border-color: var(--accent); color: var(--accent); }
+
+.backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.backdrop.show { display: block; opacity: 1; }
 
 .sidebar, .inspector {
   background: var(--panel);
@@ -270,3 +305,53 @@ canvas { display: block; cursor: crosshair; }
 }
 .statusbar strong { color: var(--text); font-weight: 500; }
 .statusbar .sep { width: 1px; background: var(--border); }
+
+/* ========== Responsive ========== */
+@media (max-width: 1100px) {
+  .app { grid-template-columns: 260px 1fr; }
+  .inspector {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 340px;
+    max-width: 90vw;
+    z-index: 50;
+    transform: translateX(100%);
+    transition: transform 260ms ease;
+  }
+  .inspector.open { transform: translateX(0); }
+  .mobile-bar { display: none; }
+}
+
+@media (max-width: 760px) {
+  html, body { overflow: auto; }
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+  }
+  .mobile-bar { display: flex; }
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 280px;
+    max-width: 85vw;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 260ms ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .inspector { width: 340px; max-width: 92vw; }
+  .canvas-wrap { padding: 12px; }
+  .canvas-stage { max-width: 100%; }
+  canvas { cursor: pointer; touch-action: none; }
+  .statusbar {
+    bottom: 12px;
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sidebar, .inspector { padding: 20px 18px; gap: 20px; }
+  .canvas-wrap { padding: 8px; }
+}

@@ -132,7 +132,10 @@ function setVars(obj) {
 
 // ====== Tamaño del lienzo ======
 function fitCanvas() {
-  const padding = 64;
+  const isMobile = window.innerWidth <= 760;
+  const padding = isMobile ? 24 : 64;
+  // Tamaño de celda adaptativo para móvil
+  state.cellSize = isMobile ? (window.innerWidth <= 420 ? 16 : 20) : 24;
   const maxW = wrap.clientWidth  - padding;
   const maxH = wrap.clientHeight - padding;
   const cs = state.cellSize;
@@ -523,6 +526,41 @@ document.addEventListener('keydown', (e) => {
 });
 
 window.addEventListener('resize', fitCanvas);
+
+// ====== Drawers móviles ======
+const sidebarEl = document.getElementById('sidebar');
+const inspectorEl = document.getElementById('inspector');
+const backdropEl = document.getElementById('backdrop');
+
+function openDrawer(which) {
+  if (which === 'sidebar')   { sidebarEl.classList.add('open'); inspectorEl.classList.remove('open'); }
+  if (which === 'inspector') { inspectorEl.classList.add('open'); sidebarEl.classList.remove('open'); }
+  backdropEl.classList.add('show');
+}
+function closeDrawers() {
+  sidebarEl.classList.remove('open');
+  inspectorEl.classList.remove('open');
+  backdropEl.classList.remove('show');
+}
+document.getElementById('open-tools').addEventListener('click', () => openDrawer('sidebar'));
+document.getElementById('open-inspector').addEventListener('click', () => openDrawer('inspector'));
+backdropEl.addEventListener('click', closeDrawers);
+// Cerrar al pulsar un modo en móvil
+document.querySelectorAll('.mode-btn').forEach(b => {
+  b.addEventListener('click', () => { if (window.innerWidth <= 760) closeDrawers(); });
+});
+
+// Soporte táctil: tratar touchstart como click para hover preview rápido
+canvas.addEventListener('touchstart', (ev) => {
+  if (ev.touches.length !== 1) return;
+  const t = ev.touches[0];
+  const rect = canvas.getBoundingClientRect();
+  state.hover = {
+    x: Math.floor((t.clientX - rect.left) / state.cellSize),
+    y: Math.floor((t.clientY - rect.top)  / state.cellSize),
+  };
+  draw();
+}, { passive: true });
 
 function getCss(name) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
